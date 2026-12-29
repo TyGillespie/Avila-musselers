@@ -136,6 +136,14 @@ body{position:relative;min-height:100vh;min-height:100dvh}
 .banner.ok{background:rgba(29,58,48,.78)!important}.banner.no{background:rgba(65,35,28,.8)!important}
 .banner{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 h1{text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.recbox{margin-top:10px}
+.recphoto{display:block;width:100%;height:auto;border-radius:14px;margin-top:14px;border:1px solid var(--line)}
+.rec{margin-top:14px;font-size:15px;line-height:1.5}
+.rec h3{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:700;margin-bottom:4px}
+.rec h4{font-size:12px;color:var(--sand);text-transform:uppercase;letter-spacing:.08em;margin:14px 0 6px}
+.rec ul,.rec ol{padding-left:20px}
+.rec li{margin:3px 0}
+.rec .tip{color:var(--mute);font-size:13px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -159,6 +167,35 @@ h1{text-shadow:0 2px 10px rgba(0,0,0,.6)}
   <div class="calnote">Uses the lowest daylight low tide each day. Tap a date to see its tides.</div>
 </div>
 
+<div id="recv" class="cal" hidden>
+  <div class="calbar"><button id="recClose" class="back">‹ Back</button><div class="calt">The Recipe</div><span style="width:60px"></span></div>
+  <img class="recphoto" src="recipe.jpg" alt="Handwritten recipe card: Steamed Clams or Mussels" loading="lazy">
+  <div class="card rec">
+    <h3>Steamed Clams or Mussels</h3>
+    <h4>Ingredients</h4>
+    <ul>
+      <li>½ cup olive oil</li>
+      <li>1 large onion, chopped</li>
+      <li>2 or more cloves garlic (or garlic powder)</li>
+      <li>1 or 2 tomatoes, cut up (optional)</li>
+      <li>1 tablespoon or more salt</li>
+      <li>1 teaspoon or more pepper (crushed chili is OK)</li>
+      <li>A very large pot full of cleaned clams or mussels</li>
+      <li>2 cups or more water</li>
+      <li>½ to 1 bottle white wine</li>
+      <li>Fresh parsley, chopped</li>
+    </ul>
+    <h4>Instructions</h4>
+    <ol>
+      <li>In a large pot, cook the onion and garlic in the olive oil until tender.</li>
+      <li>Add the tomatoes, salt, pepper, parsley, clams or mussels, 2 cups or more of water, and ½ to 1 bottle of white wine.</li>
+      <li>Cover and cook over high heat until all the shells are open.</li>
+      <li>Stir occasionally to make sure they all get done.</li>
+    </ol>
+    <div class="tip"><b>Variations:</b> Rosé works in place of the white wine. Other spices can be added too, such as thyme, tarragon, basil, bay leaf, oregano or orange peel.</div>
+  </div>
+</div>
+
 <div id="season" class="banner"></div>
 
 <div class="bio" id="bio">
@@ -176,6 +213,18 @@ h1{text-shadow:0 2px 10px rgba(0,0,0,.6)}
       <path d="M32 41.2l2.2 4.5 5 .7-3.6 3.5.9 4.9-4.5-2.3-4.5 2.3.9-4.9-3.6-3.5 5-.7z" fill="#e9b949"/>
     </svg>
   <span class="cbt"><b>Tide Calendar</b></span>
+  <span class="chev">›</span>
+</button>
+
+<button class="calbox recbox" id="recOpen" aria-label="Open the recipe">
+  <svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
+    <path d="M14 24c3-4 1-8 4-11M30 24c3-4 1-8 4-11M46 24c3-4 1-8 4-11" fill="none" stroke="#c9d3d6" stroke-width="3" stroke-linecap="round"/>
+    <rect x="6" y="30" width="52" height="6" rx="3" fill="#5c6b73"/>
+    <path d="M10 36h44v10a12 12 0 0 1-12 12H22a12 12 0 0 1-12-12z" fill="#f08a6b"/>
+    <path d="M4 40h6M54 40h6" stroke="#5c6b73" stroke-width="4" stroke-linecap="round"/>
+    <path d="M22 30c2-6 18-6 20 0" fill="#2d3b4a"/>
+  </svg>
+  <span class="cbt"><b>The Recipe</b></span>
   <span class="chev">›</span>
 </button>
 
@@ -491,6 +540,8 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#dayNext")){stepDay(1);return}
   if(e.target.closest("#dayBack")){const dt=new Date(curDay);calY=dt.getUTCFullYear();calM=dt.getUTCMonth();renderCal();document.getElementById("dayv").hidden=true;return}
   if(e.target.closest("#calOpen")){openCal();return}
+  if(e.target.closest("#recOpen")){const r=document.getElementById("recv");r.hidden=false;r.scrollTop=0;document.body.style.overflow="hidden";return}
+  if(e.target.closest("#recClose")){document.getElementById("recv").hidden=true;document.body.style.overflow="";return}
   if(e.target.closest("#calClose")){closeCal();return}
   if(e.target.closest("#calPrev")){const k=calY*12+calM-1;if(k>=seasonStart()){calY=Math.floor(k/12);calM=k%12;renderCal()}return}
   if(e.target.closest("#calNext")){const k=calY*12+calM+1;if(k<=seasonStart()+5){calY=Math.floor(k/12);calM=k%12;renderCal()}return}
